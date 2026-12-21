@@ -84,6 +84,7 @@ jobs:
           curl --proto '=https' --proto-redir '=https' --location --fail "$SOURCE_IPA_URL" --output "$RUNNER_TEMP/source.ipa"
           curl --proto '=https' --proto-redir '=https' --location --fail "$EEVEE_DYLIB_URL" --output "$RUNNER_TEMP/EeveeSpotify.dylib"
           mkdir -p outputs/ci-package
+          python3 NativeDownloads/tools/port/regenerate_headers.py
           python3 NativeDownloads/tools/build_eevee_9192.py "$RUNNER_TEMP/source.ipa" --eevee-dylib "$RUNNER_TEMP/EeveeSpotify.dylib" --output outputs/ci-package/Spotify-9.2.2-EeveeSpotify-Pixie-v1.4.ipa > outputs/ci-package/build-report.json
       - uses: actions/upload-artifact@v4
         with:
